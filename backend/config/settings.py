@@ -3,6 +3,7 @@ from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
+from datetime import date
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
@@ -130,3 +131,7 @@ SPECTACULAR_SETTINGS = {
 
 # --- CORS: orígenes del frontend que pueden llamar a la API -----------------
 CORS_ALLOWED_ORIGINS = lista('CORS_ALLOWED_ORIGINS', 'http://localhost:8100')
+
+SEMESTRE_INICIO = date.fromisoformat(os.getenv('SEMESTRE_INICIO', '2026-10-05'))
+SEMANA_DESDE = int(os.getenv('SEMANA_DESDE', '7'))
+SEMANA_HASTA = int(os.getenv('SEMANA_HASTA', '15'))
